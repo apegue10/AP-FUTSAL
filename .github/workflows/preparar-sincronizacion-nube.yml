@@ -188,7 +188,7 @@ jobs:
           if (AP_CLOUD_ACTIVE_TEAM_ID !== null) {
           save();
           }
-
+          localStorage.setItem(AP_CLOUD_TEAM, JSON.stringify(team));
           const newStorageKey =
           'futsal-bench-manager-v4:team:' + encodeURIComponent(teamId);
 
