@@ -2131,7 +2131,27 @@ function deleteCurrentMatch(){
   p.ejected=false;
   p.plusMinus=0;
  });
- save();
+  save();
+
+ // Marcar el borrado del partido actual como pendiente de sincronización.
+ try {
+  const pending = cloudPendingMatches();
+
+  if (!pending.includes('__current_match_clear__')) {
+   pending.push('__current_match_clear__');
+   localStorage.setItem(
+    cloudPendingKey(),
+    JSON.stringify(pending)
+   );
+  }
+
+  if (navigator.onLine && typeof cloudSyncPending === 'function') {
+   setTimeout(() => cloudSyncPending(), 1500);
+  }
+ } catch (e) {
+  console.warn('No se pudo marcar la sincronización:', e);
+ }
+
  renderAll();
  switchView('partido');
  alert('Partido actual eliminado. La plantilla guardada y el historial no se han borrado.');
