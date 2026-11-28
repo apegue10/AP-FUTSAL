@@ -177,82 +177,84 @@ jobs:
           }
           
 
-          function cloudActivateTeam(team) {
-          if (!team || !team.id) return false;
+                    function cloudActivateTeam(team) {
+            if (!team || !team.id) return false;
 
-          const teamId = String(team.id);
+            const teamId = String(team.id);
 
-          if (AP_CLOUD_ACTIVE_TEAM_ID === teamId) return false;
+            if (AP_CLOUD_ACTIVE_TEAM_ID === teamId) return false;
 
-          // Guardar el equipo anterior antes de cambiar de almacenamiento.
-          if (AP_CLOUD_ACTIVE_TEAM_ID !== null) {
-          save();
-          }
-          localStorage.setItem(AP_CLOUD_TEAM, JSON.stringify(team));
-          const newStorageKey =
-          'futsal-bench-manager-v4:team:' + encodeURIComponent(teamId);
+            // Guardar el equipo anterior antes de cambiar de almacenamiento.
+            if (AP_CLOUD_ACTIVE_TEAM_ID !== null) {
+              save();
+            }
 
-          const newTemplateKey =
-          'ap-futsal-template-v1:team:' + encodeURIComponent(teamId);
+            localStorage.setItem(AP_CLOUD_TEAM, JSON.stringify(team));
 
-          // Si es el primer equipo, conservar todos los datos antiguos.
-          const migrationOwner = localStorage.getItem(AP_CLOUD_MIGRATION_KEY);
+            const newStorageKey =
+              'futsal-bench-manager-v4:team:' + encodeURIComponent(teamId);
 
-          if (!migrationOwner) {
-          const oldState = localStorage.getItem('futsal-bench-manager-v4');
-          const oldTemplate = localStorage.getItem('ap-futsal-template-v1');
+            const newTemplateKey =
+              'ap-futsal-template-v1:team:' + encodeURIComponent(teamId);
 
-          if (!localStorage.getItem(newStorageKey) && oldState) {
-          localStorage.setItem(newStorageKey, oldState);
-          }
+            // Si es el primer equipo, conservar todos los datos antiguos.
+            const migrationOwner = localStorage.getItem(AP_CLOUD_MIGRATION_KEY);
 
-          if (!localStorage.getItem(newTemplateKey) && oldTemplate) {
-          localStorage.setItem(newTemplateKey, oldTemplate);
-          }
+            if (!migrationOwner) {
+              const oldState = localStorage.getItem('futsal-bench-manager-v4');
+              const oldTemplate = localStorage.getItem('ap-futsal-template-v1');
 
-          localStorage.setItem(AP_CLOUD_MIGRATION_KEY, teamId);
-          }
+              if (!localStorage.getItem(newStorageKey) && oldState) {
+                localStorage.setItem(newStorageKey, oldState);
+              }
 
-          // Activar las claves exclusivas del equipo.
-          STORAGE_KEY = newStorageKey;
-          TEMPLATE_KEY = newTemplateKey;
-          AP_CLOUD_ACTIVE_TEAM_ID = teamId;
+              if (!localStorage.getItem(newTemplateKey) && oldTemplate) {
+                localStorage.setItem(newTemplateKey, oldTemplate);
+              }
 
-          // Preparar un estado vacío antes de cargar los datos del nuevo equipo.
-          S = {
-          players: JSON.parse(JSON.stringify(defaultPlayers)),
-          slots: [null, null, null, null, null],
-          period: 1,
-          extraTimeOccurred: false,
-          remaining: 1200,
-          halfLength: 20,
-          running: false,
-          startedAt: null,
-          endAt: null,
-          startRemaining: 1200,
-          lastElapsedSynced: 0,
-          scoreNos: 0,
-          scoreRiv: 0,
-          foulsNos: 0,
-          foulsRiv: 0,
-          events: [],
-          matchHistory: [],
-          competitions: [],
-          selectedSlot: null,
-          selectedPlayerId: null,
-          benchAll: false,
-          teamName: 'Nosotros',
-          rivalName: 'Rival',
-          competition: '',
-          venue: 'Local'
-          };
+              localStorage.setItem(AP_CLOUD_MIGRATION_KEY, teamId);
+            }
 
-          // Recuperar los datos propios del equipo, si ya existen.
-          load();
-          apClearDuplicatedExtraTime();
-          renderAll();
+            // Activar las claves exclusivas del equipo.
+            STORAGE_KEY = newStorageKey;
+            TEMPLATE_KEY = newTemplateKey;
+            AP_CLOUD_ACTIVE_TEAM_ID = teamId;
 
-          return true;
+            // Preparar un estado vacío antes de cargar los datos del nuevo equipo.
+            S = {
+              players: JSON.parse(JSON.stringify(defaultPlayers)),
+              slots: [null, null, null, null, null],
+              period: 1,
+              extraTimeOccurred: false,
+              remaining: 1200,
+              halfLength: 20,
+              running: false,
+              startedAt: null,
+              endAt: null,
+              startRemaining: 1200,
+              lastElapsedSynced: 0,
+              scoreNos: 0,
+              scoreRiv: 0,
+              foulsNos: 0,
+              foulsRiv: 0,
+              events: [],
+              matchHistory: [],
+              competitions: [],
+              selectedSlot: null,
+              selectedPlayerId: null,
+              benchAll: false,
+              teamName: 'Nosotros',
+              rivalName: 'Rival',
+              competition: '',
+              venue: 'Local'
+            };
+
+            // Recuperar los datos propios del equipo, si ya existen.
+            load();
+            apClearDuplicatedExtraTime();
+            renderAll();
+
+            return true;
           }
           function cloudStatus(id, message) {
             const el = document.getElementById(id);
