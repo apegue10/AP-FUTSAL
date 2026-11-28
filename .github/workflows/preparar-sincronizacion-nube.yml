@@ -619,11 +619,13 @@ jobs:
               body: JSON.stringify(body)
             });
 
-            // Quitar solamente los partidos que estaban pendientes al iniciar la subida.
+            // Quitar solamente los partidos que estaban pendientes al iniciar la subida.          
             if (pending.length) {
-              const currentPending = cloudPendingMatches();
+              const currentPending = JSON.parse(
+                localStorage.getItem(pendingKey) || '[]'
+              );
               const remaining = currentPending.filter(id => !pending.includes(id));
-              localStorage.setItem(cloudPendingKey(), JSON.stringify(remaining));
+              localStorage.setItem(pendingKey, JSON.stringify(remaining));
             }
 
             cloudStatus(
