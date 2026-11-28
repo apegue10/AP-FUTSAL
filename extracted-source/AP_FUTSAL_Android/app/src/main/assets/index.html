@@ -1954,10 +1954,78 @@ function renderCompetitionOptions(){
  const selected=filter.value||'__all__';filter.innerHTML='<option value="__all__">Todas las competiciones</option>'+S.competitions.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');filter.value=(selected==='__all__'||S.competitions.includes(selected))?selected:'__all__';
  const list=document.getElementById('competition-list');if(list)list.innerHTML=S.competitions.map((c,i)=>`<div class="player"><div class="identity"><div class="name">${esc(c)}</div></div><button class="danger small" onclick="deleteCompetitionByIndex(${i})">Eliminar</button></div>`).join('')||'<div class="empty">Todavía no has añadido competiciones.</div>';
 }
-function addCompetition(){const input=document.getElementById('new-competition');const name=(input?.value||'').trim();if(!name){alert('Escribe el nombre de la competición.');return;}if(S.competitions.some(c=>c.toLocaleLowerCase('es-ES')===name.toLocaleLowerCase('es-ES'))){alert('Esa competición ya existe.');return;}S.competitions.push(name);S.competitions.sort((a,b)=>a.localeCompare(b,'es'));S.competition=name;if(input)input.value='';save();renderAll();document.getElementById('competition').value=name;}
-function deleteCompetitionByIndex(index){const name=S.competitions[index];if(name!==undefined)deleteCompetition(name)}
-function deleteCompetition(name){const usedInHistory=S.matchHistory.some(m=>(m.competition||'')===name);if(usedInHistory||(S.competition===name&&matchHasActivity())){alert('No puedes eliminar esta competición porque está asociada a un partido. Los partidos del historial deben conservar su competición.');return;}if(!confirm('¿Eliminar la competición «'+name+'» de tu lista?'))return;S.competitions=S.competitions.filter(c=>c!==name);if(S.competition===name)S.competition='';save();renderAll();}
-function saveSettings(){const teamInput=document.getElementById('team-name');const rivalInput=document.getElementById('rival-name');const competitionInput=document.getElementById('competition');S.teamName=teamInput.value.trim()||'Nosotros';S.rivalName=rivalInput.value.trim()||'Rival';S.competition=competitionInput.value.trim();const venueInput=document.getElementById('venue');S.venue=venueInput?venueInput.value:'Local';save();renderClock();const status=document.getElementById('storage-status');if(status)status.textContent='Datos del partido guardados correctamente.';}
+
+function addCompetition(){
+ const input=document.getElementById('new-competition');
+ const name=(input?.value||'').trim();
+
+ if(!name){
+  alert('Escribe el nombre de la competición.');
+  return;
+ }
+
+ if(S.competitions.some(c=>c.toLocaleLowerCase('es-ES')===name.toLocaleLowerCase('es-ES'))){
+  alert('Esa competición ya existe.');
+  return;
+ }
+
+ S.competitions.push(name);
+ S.competitions.sort((a,b)=>a.localeCompare(b,'es'));
+ S.competition=name;
+
+ if(input)input.value='';
+
+ save();
+ markCloudStatePending();
+ renderAll();
+
+ document.getElementById('competition').value=name;
+}
+
+function deleteCompetitionByIndex(index){
+ const name=S.competitions[index];
+ if(name!==undefined)deleteCompetition(name);
+}
+
+function deleteCompetition(name){
+ const usedInHistory=S.matchHistory.some(m=>(m.competition||'')===name);
+
+ if(usedInHistory||(S.competition===name&&matchHasActivity())){
+  alert('No puedes eliminar esta competición porque está asociada a un partido. Los partidos del historial deben conservar su competición.');
+  return;
+ }
+
+ if(!confirm('¿Eliminar la competición «'+name+'» de tu lista?'))return;
+
+ S.competitions=S.competitions.filter(c=>c!==name);
+
+ if(S.competition===name)S.competition='';
+
+ save();
+ markCloudStatePending();
+ renderAll();
+}
+
+function saveSettings(){
+ const teamInput=document.getElementById('team-name');
+ const rivalInput=document.getElementById('rival-name');
+ const competitionInput=document.getElementById('competition');
+
+ S.teamName=teamInput.value.trim()||'Nosotros';
+ S.rivalName=rivalInput.value.trim()||'Rival';
+ S.competition=competitionInput.value.trim();
+
+ const venueInput=document.getElementById('venue');
+ S.venue=venueInput?venueInput.value:'Local';
+
+ save();
+ markCloudStatePending();
+ renderClock();
+
+ const status=document.getElementById('storage-status');
+ if(status)status.textContent='Datos del partido guardados correctamente.';
+}
+ 
 function changeHalfLength(){if(S.running){alert('Pausa el cronómetro antes de cambiar la duración.');document.getElementById('half-length').value=S.halfLength;return}S.halfLength=Number(document.getElementById('half-length').value);S.remaining=S.halfLength*60;S.startRemaining=S.remaining;save();renderAll()}
 function exportCSV(){const rows=[['Dorsal','Nombre','Tiempo total (MM:SS)','1a parte (MM:SS)','2a parte (MM:SS)','Goles','Asistencias','Goles a favor en pista','Goles en contra en pista','Tarjetas'],...S.players.map(p=>[p.number,p.name,formatTime(p.secondsP1+p.secondsP2),formatTime(p.secondsP1),formatTime(p.secondsP2),p.goals,p.assists,p.goalsFor||0,p.goalsAgainst||0,(p.yellows||0)+' amarillas; dobles '+(p.doubleYellows||0)+'; rojas '+(p.reds||0)])];download('\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'estadisticas-futsal.csv','text/csv;charset=utf-8')}
 
