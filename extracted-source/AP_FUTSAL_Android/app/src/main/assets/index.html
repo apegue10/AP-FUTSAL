@@ -2075,8 +2075,28 @@ function saveCurrentMatch(){
   p.ejected=false;
   p.plusMinus=0;
  });
- save();
- renderAll();
+   save();
+
+  // Marcar el partido guardado como pendiente de sincronización.
+  try {
+   const pending = cloudPendingMatches();
+
+   if (!pending.includes(m.id)) {
+    pending.push(m.id);
+    localStorage.setItem(
+     cloudPendingKey(),
+     JSON.stringify(pending)
+    );
+   }
+
+   if (navigator.onLine && typeof cloudSyncPending === 'function') {
+    setTimeout(() => cloudSyncPending(), 1500);
+   }
+  } catch (e) {
+   console.warn('No se pudo marcar la sincronización:', e);
+  }
+
+  renderAll();
  switchView('partido');
  alert('Partido guardado en el historial con sus estadísticas y eventos. El partido actual se ha dejado en blanco para el siguiente.');
 }
