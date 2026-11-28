@@ -376,6 +376,7 @@ jobs:
               throw Error('Inicia sesion primero.');
             return session;
           }
+          
           async function cloudSignIn() {
             try {
               const email = document.getElementById('cloud-email').value.trim();
