@@ -619,8 +619,14 @@ jobs:
               body: JSON.stringify(body)
             });
 
-            // Quitar solamente los partidos que estaban pendientes al iniciar la subida.          
-            if (pending.length) {
+            // Limpiar la cola solo si el equipo y los datos no han cambiado durante la subida.
+            const sameTeam = cloudTeam()?.id === team.id;
+            const sameState =
+              JSON.stringify(S) === JSON.stringify(stateSnapshot);
+            const sameTemplate =
+              localStorage.getItem(TEMPLATE_KEY) === templateRaw;
+
+            if (pending.length && sameTeam && sameState && sameTemplate) {
               const currentPending = JSON.parse(
                 localStorage.getItem(pendingKey) || '[]'
               );
