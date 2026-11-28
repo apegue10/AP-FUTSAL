@@ -177,7 +177,7 @@ jobs:
           }
           
 
-           function cloudActivateTeam(team) {
+          function cloudActivateTeam(team) {
             if (!team || !team.id) return false;
 
             const teamId = String(team.id);
