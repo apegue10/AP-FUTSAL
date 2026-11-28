@@ -317,7 +317,7 @@ jobs:
 
             return apCloudRefreshPromise;
           }
-                    async function cloudRequest(path, options = {}) {
+            async function cloudRequest(path, options = {}) {
             if (!AP_CLOUD_URL || AP_CLOUD_URL.startsWith('__')) {
               throw Error('Falta configurar Supabase.');
             }
