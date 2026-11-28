@@ -393,6 +393,7 @@ jobs:
               cloudStatus('cloud-auth-status', 'Error: ' + e.message);
             }
           }
+          
           async function cloudSignUp() {
             try {
               const email = document.getElementById('cloud-email').value.trim();
