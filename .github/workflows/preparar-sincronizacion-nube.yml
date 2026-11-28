@@ -269,7 +269,7 @@ jobs:
               ? { Authorization: 'Bearer ' + session.access_token }
               : {}, extra);
           }
-                    let apCloudRefreshPromise = null;
+          let apCloudRefreshPromise = null;
 
           async function cloudRefreshSession() {
             const current = cloudSession();
