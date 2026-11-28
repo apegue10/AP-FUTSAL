@@ -634,13 +634,18 @@ jobs:
               localStorage.setItem(pendingKey, JSON.stringify(remaining));
             }
 
+            const pendingAfterUpload = JSON.parse(
+              localStorage.getItem(pendingKey) || '[]'
+            );
+
             cloudStatus(
               'cloud-team-status',
-              pending.length
-                ? 'Partidos pendientes sincronizados correctamente.'
-                : 'Datos subidos al equipo correctamente.'
+              pendingAfterUpload.length
+                ? 'La subida terminó, pero siguen quedando cambios pendientes de sincronizar.'
+                : pending.length
+                  ? 'Partidos pendientes sincronizados correctamente.'
+                  : 'Datos subidos al equipo correctamente.'
             );
-          }
 
           async function cloudPush() {
             try {
