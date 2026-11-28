@@ -727,7 +727,7 @@ jobs:
 
                   if (!pending.includes(match.id)) {
                     pending.push(match.id);
-                   localStorage.setItem(
+                    localStorage.setItem(
                       cloudPendingKey(),
                       JSON.stringify(pending)
                     );
