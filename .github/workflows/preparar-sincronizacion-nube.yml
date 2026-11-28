@@ -710,8 +710,10 @@ jobs:
               }
               localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.state));
 
-              if (payload.template) {
+               if (payload.template) {
                 localStorage.setItem(TEMPLATE_KEY, JSON.stringify(payload.template));
+              } else {
+                localStorage.removeItem(TEMPLATE_KEY);
               }
 
               load();
