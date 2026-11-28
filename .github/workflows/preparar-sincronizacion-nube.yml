@@ -703,7 +703,11 @@ jobs:
               if (!payload?.state) {
                 throw Error('Los datos compartidos no tienen el formato esperado.');
               }
-
+              if (cloudTeam()?.id !== team.id || cloudPendingMatches().length) {
+                throw Error(
+                  'Los datos locales han cambiado durante la descarga. No se han sobrescrito.'
+                );
+              }
               localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.state));
 
               if (payload.template) {
