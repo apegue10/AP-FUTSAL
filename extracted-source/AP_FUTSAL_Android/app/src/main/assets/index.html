@@ -389,6 +389,13 @@ function markCloudStatePending(){
  try{
   const key=typeof cloudPendingKey==='function'
    ?cloudPendingKey()
+
+let apCloudSyncTimer=null;
+
+function markCloudStatePending(){
+ try{
+  const key=typeof cloudPendingKey==='function'
+   ?cloudPendingKey()
    :'AP_FUTSAL_CLOUD_PENDING';
 
   const pending=JSON.parse(localStorage.getItem(key)||'[]');
@@ -399,13 +406,21 @@ function markCloudStatePending(){
 
   localStorage.setItem(key,JSON.stringify(pending));
 
+  if(apCloudSyncTimer!==null){
+   clearTimeout(apCloudSyncTimer);
+  }
+
   if(navigator.onLine&&typeof cloudSyncPending==='function'){
-   setTimeout(()=>cloudSyncPending(),1500);
+   apCloudSyncTimer=setTimeout(()=>{
+    apCloudSyncTimer=null;
+    cloudSyncPending();
+   },3000);
   }
  }catch(e){
   console.warn('No se pudo marcar la sincronización:',e);
  }
 }
+  
  
 
 function retirePlayer(id){
