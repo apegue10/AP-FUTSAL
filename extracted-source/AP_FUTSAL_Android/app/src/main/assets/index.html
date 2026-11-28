@@ -2139,8 +2139,9 @@ function importBackup(e){
     if(!S.competitions.some(x=>x.toLocaleLowerCase('es-ES')===c.trim().toLocaleLowerCase('es-ES')))S.competitions.push(c.trim());
    });
    save();
+   markCloudStatePending();
    renderAll();
-   alert('Copia restaurada.');
+   alert('Copia restaurada y marcada para sincronizar con el equipo.');
   }catch(err){
    alert('No se pudo restaurar: '+err.message);
   }
