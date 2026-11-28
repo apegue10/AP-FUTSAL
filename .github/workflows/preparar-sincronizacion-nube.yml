@@ -97,12 +97,12 @@ jobs:
             try { return JSON.parse(localStorage.getItem(AP_CLOUD_SESSION) || 'null'); }
             catch (_) { return null; }
           }
-          function cloudTeam() {
-          try {
-          return JSON.parse(localStorage.getItem(AP_CLOUD_TEAM) || 'null');
-          } catch (_) {
-          return null;
-          }
+         function cloudTeam() {
+            try {
+              return JSON.parse(localStorage.getItem(AP_CLOUD_TEAM) || 'null');
+            } catch (_) {
+              return null;
+            }
           }
           
           function apClearDuplicatedExtraTime() {
