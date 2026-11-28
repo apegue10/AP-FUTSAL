@@ -384,6 +384,29 @@ function renderRoster(){
   </div>
  `).join('')||'<div class="empty">No hay jugadores disponibles.</div>';
 }
+
+function markCloudStatePending(){
+ try{
+  const key=typeof cloudPendingKey==='function'
+   ?cloudPendingKey()
+   :'AP_FUTSAL_CLOUD_PENDING';
+
+  const pending=JSON.parse(localStorage.getItem(key)||'[]');
+
+  if(!pending.includes('__team_state_update__')){
+   pending.push('__team_state_update__');
+  }
+
+  localStorage.setItem(key,JSON.stringify(pending));
+
+  if(navigator.onLine&&typeof cloudSyncPending==='function'){
+   setTimeout(()=>cloudSyncPending(),1500);
+  }
+ }catch(e){
+  console.warn('No se pudo marcar la sincronización:',e);
+ }
+}
+ 
 function retirePlayer(id){
  const p=S.players.find(x=>x.id===id);
  if(!p||p.retired)return;
