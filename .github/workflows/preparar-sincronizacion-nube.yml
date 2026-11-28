@@ -584,6 +584,7 @@ jobs:
 
             if (!team?.id) throw Error('Crea un equipo o unete a uno primero.');
 
+            const pendingKey = cloudPendingKey();
             const pending = cloudPendingMatches();
 
             if (!manual && !pending.length) return;
