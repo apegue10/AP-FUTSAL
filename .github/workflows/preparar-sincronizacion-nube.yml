@@ -754,19 +754,24 @@ jobs:
           });
           
           // Solo se puede activar un equipo si existe una sesion iniciada.
-          const savedTeam = cloudTeam();
+         const savedTeam = cloudTeam();
 
-          if (cloudSession()?.access_token && savedTeam) {
-            try {
-              cloudActivateTeam(savedTeam);
-            } catch (e) {
-              console.error('No se pudo activar el almacenamiento del equipo:', e);
-            }
-          } else if (!cloudSession()?.access_token && savedTeam) {
-            // Limpieza de equipos que quedaron vinculados por versiones anteriores.
-            cloudClearLocalTeam();
-            cloudStatus('cloud-auth-status', 'Inicia sesion para acceder a un equipo.');
-          }
+         if (cloudSession()?.access_token && savedTeam) {
+         try {
+         cloudActivateTeam(savedTeam);
+
+         // Reintentar las subidas pendientes al iniciar la aplicacion.
+         if (navigator.onLine) {
+         setTimeout(() => cloudSyncPending(), 1500);
+         }
+         } catch (e) {
+    console.error('No se pudo activar el almacenamiento del equipo:', e);
+  }
+} else if (!cloudSession()?.access_token && savedTeam) {
+  // Limpieza de equipos que quedaron vinculados por versiones anteriores.
+  cloudClearLocalTeam();
+  cloudStatus('cloud-auth-status', 'Inicia sesion para acceder a un equipo.');
+}
 
           window.addEventListener('load', cloudRefreshStatus);
           """
