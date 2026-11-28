@@ -528,6 +528,7 @@ jobs:
               cloudStatus('cloud-team-status', 'Error: ' + e.message);
             }
           }
+          
           async function cloudJoinTeam() {
             try {
               cloudRequireSession();
