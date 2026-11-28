@@ -727,10 +727,10 @@ jobs:
 
                   if (!pending.includes(match.id)) {
                     pending.push(match.id);
-                    localStorage.setItem(
-          cloudPendingKey(),
-          JSON.stringify(pending)
-          );
+                   localStorage.setItem(
+                      cloudPendingKey(),
+                      JSON.stringify(pending)
+                    );
                   }
 
                   if (navigator.onLine) {
