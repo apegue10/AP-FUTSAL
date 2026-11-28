@@ -515,7 +515,7 @@ jobs:
               const rows = await cloudRequest('/rest/v1/teams?id=eq.' +
                 encodeURIComponent(id) + '&select=id,name,invite_code');
               if (!rows?.length) throw Error('No se pudo leer el codigo de invitacion.');
-              localStorage.setItem(AP_CLOUD_TEAM, JSON.stringify(rows[0]));
+              
           cloudActivateTeam(rows[0]);
           cloudRefreshStatus();
               cloudStatus('cloud-team-status', 'Equipo: ' + rows[0].name +
