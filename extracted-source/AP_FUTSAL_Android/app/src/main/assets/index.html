@@ -385,11 +385,6 @@ function renderRoster(){
  `).join('')||'<div class="empty">No hay jugadores disponibles.</div>';
 }
 
-function markCloudStatePending(){
- try{
-  const key=typeof cloudPendingKey==='function'
-   ?cloudPendingKey()
-
 let apCloudSyncTimer=null;
 
 function markCloudStatePending(){
@@ -420,8 +415,6 @@ function markCloudStatePending(){
   console.warn('No se pudo marcar la sincronización:',e);
  }
 }
-  
- 
 
 function retirePlayer(id){
  const p=S.players.find(x=>x.id===id);
