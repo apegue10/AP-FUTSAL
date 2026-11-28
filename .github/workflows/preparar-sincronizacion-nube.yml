@@ -753,7 +753,7 @@ jobs:
             cloudSyncPending();
           });
           
-         // Solo se puede activar un equipo si existe una sesion iniciada.
+          // Solo se puede activar un equipo si existe una sesion iniciada.
           const savedTeam = cloudTeam();
 
           if (cloudSession()?.access_token && savedTeam) {
