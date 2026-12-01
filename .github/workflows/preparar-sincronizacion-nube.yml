@@ -564,7 +564,7 @@ jobs:
                 ' · Codigo: ' + team.invite_code);
           }
           const AP_CLOUD_PENDING = 'AP_FUTSAL_CLOUD_PENDING';
-                    function cloudPendingKey() {
+          function cloudPendingKey() {
             const team = cloudTeam();
 
             if (!team || !team.id) {
