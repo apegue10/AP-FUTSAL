@@ -563,7 +563,7 @@ jobs:
               cloudStatus('cloud-team-status', 'Equipo: ' + team.name +
                 ' · Codigo: ' + team.invite_code);
           }
-                    const AP_CLOUD_PENDING = 'AP_FUTSAL_CLOUD_PENDING';
+            const AP_CLOUD_PENDING = 'AP_FUTSAL_CLOUD_PENDING';
           function cloudPendingKey() {
           const team = cloudTeam();
 
