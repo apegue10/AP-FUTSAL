@@ -380,14 +380,43 @@ jobs:
           
           async function cloudSignIn() {
             try {
-              if (cloudTeam()?.id) throw Error('Cierra la sesion y desvincula el equipo actual antes de cambiar de cuenta.');
               const email = document.getElementById('cloud-email').value.trim();
               const password = document.getElementById('cloud-password').value;
               if (!email || !password) throw Error('Escribe correo y contrasena.');
+
               const data = await cloudRequest('/auth/v1/token?grant_type=password', {
                 method: 'POST',
                 body: JSON.stringify({ email, password })
               });
+
+              const linkedTeam = cloudTeam();
+
+              if (linkedTeam?.id) {
+                const response = await fetch(
+                  AP_CLOUD_URL.replace(/\/$/, '') +
+                  '/rest/v1/team_members?team_id=eq.' +
+                  encodeURIComponent(linkedTeam.id) +
+                  '&user_id=eq.' +
+                  encodeURIComponent(data.user.id) +
+                  '&select=team_id',
+                  {
+                    headers: {
+                      apikey: AP_CLOUD_KEY,
+                      Authorization: 'Bearer ' + data.access_token
+                    }
+                  }
+                );
+
+                const raw = await response.text();
+                let memberships;
+                try { memberships = raw ? JSON.parse(raw) : null; }
+                catch (_) { memberships = null; }
+
+                if (!response.ok || !Array.isArray(memberships) || !memberships.length) {
+                  throw Error('Esta cuenta no pertenece al equipo vinculado. No se han cambiado los datos locales.');
+                }
+              }
+
               localStorage.setItem(AP_CLOUD_SESSION, JSON.stringify(data));
               cloudStatus('cloud-auth-status', 'Sesion iniciada: ' + (data.user?.email || email));
               cloudRefreshStatus();
