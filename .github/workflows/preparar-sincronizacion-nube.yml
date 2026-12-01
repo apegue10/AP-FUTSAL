@@ -714,10 +714,16 @@ jobs:
               if (!payload?.state) {
                 throw Error('Los datos compartidos no tienen el formato esperado.');
               }
-              if (cloudTeam()?.id !== team.id || cloudPendingMatches().length) {
+              if (
+                cloudTeam()?.id !== team.id ||
+                cloudPendingMatches().length ||
+                JSON.stringify(S) !== stateBeforeDownload ||
+                localStorage.getItem(TEMPLATE_KEY) !== templateBeforeDownload
+              ) {
                 throw Error(
                   'Los datos locales han cambiado durante la descarga. No se han sobrescrito.'
                 );
+              }
               }
               localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.state));
 
