@@ -575,16 +575,15 @@ jobs:
               encodeURIComponent(String(team.id));
           }
           function cloudPendingMatches() {
-          try {
-          const value = JSON.parse(
-          localStorage.getItem(cloudPendingKey()) || '[]'
-          );
-          return Array.isArray(value) ? value : [];
-          } catch (e) {
-          return [];
+            try {
+              const value = JSON.parse(
+                localStorage.getItem(cloudPendingKey()) || '[]'
+              );
+              return Array.isArray(value) ? value : [];
+            } catch (e) {
+              return [];
+            }
           }
-          }
-
           async function apCloudUploadState(manual) {
             const session = cloudRequireSession();
             const team = cloudTeam();
