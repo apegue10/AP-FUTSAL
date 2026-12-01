@@ -694,6 +694,9 @@ jobs:
                 'Descargar reemplazara los datos locales. Haz antes una copia JSON. ¿Continuar?'
               )) return;
 
+              const stateBeforeDownload = JSON.stringify(S);
+              const templateBeforeDownload = localStorage.getItem(TEMPLATE_KEY);
+
               const rows = await cloudRequest(
                 '/rest/v1/team_app_data?team_id=eq.' +
                 encodeURIComponent(team.id) +
