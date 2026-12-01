@@ -724,7 +724,6 @@ jobs:
                   'Los datos locales han cambiado durante la descarga. No se han sobrescrito.'
                 );
               }
-              }
               localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.state));
 
               if (payload.template) {
