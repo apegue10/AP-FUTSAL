@@ -426,7 +426,6 @@ jobs:
               localStorage.removeItem('ap-futsal-template-v1:team:' + encodedId);
               if (clearPending) {
                 localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING:team:' + encodedId);
-                localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING');
               }
             }
 
