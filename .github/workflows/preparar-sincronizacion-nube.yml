@@ -416,7 +416,7 @@ jobs:
             }
           }
           
-          function cloudClearLocalTeam() {
+          function cloudClearLocalTeam(clearPending = false) {
             const team = cloudTeam();
             const teamId = team?.id || AP_CLOUD_ACTIVE_TEAM_ID;
 
@@ -424,8 +424,10 @@ jobs:
               const encodedId = encodeURIComponent(teamId);
               localStorage.removeItem('futsal-bench-manager-v4:team:' + encodedId);
               localStorage.removeItem('ap-futsal-template-v1:team:' + encodedId);
-              localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING:team:' + encodedId);
-              localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING');
+            if (clearPending) {
+                localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING:team:' + encodedId);
+                localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING');
+              }
             }
 
             localStorage.removeItem('futsal-bench-manager-v4');
@@ -495,7 +497,7 @@ jobs:
               }
 
               localStorage.removeItem(AP_CLOUD_SESSION);
-              cloudClearLocalTeam();
+              cloudClearLocalTeam(true);
               // Borrar los datos introducidos en el formulario de acceso.
               ['cloud-email', 'cloud-password', 'cloud-invite-code'].forEach(id => {
                 const field = document.getElementById(id);
