@@ -424,6 +424,8 @@ jobs:
               const encodedId = encodeURIComponent(teamId);
               localStorage.removeItem('futsal-bench-manager-v4:team:' + encodedId);
               localStorage.removeItem('ap-futsal-template-v1:team:' + encodedId);
+              localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING:team:' + encodedId);
+              localStorage.removeItem('AP_FUTSAL_CLOUD_PENDING');
             }
 
             localStorage.removeItem('futsal-bench-manager-v4');
