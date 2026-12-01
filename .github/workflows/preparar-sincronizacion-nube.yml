@@ -597,8 +597,7 @@ jobs:
 
             if (manual && !confirm(
               'Se compartiran la plantilla y los datos actuales del equipo e historial. ¿Continuar?'
-            )) return;
-            
+            )) return;           
 
             // Guardar una copia estable del estado en el momento de la subida.
             const stateSnapshot = JSON.parse(JSON.stringify(S));
