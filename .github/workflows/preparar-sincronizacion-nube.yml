@@ -380,6 +380,7 @@ jobs:
           
           async function cloudSignIn() {
             try {
+              if (cloudTeam()?.id) throw Error('Cierra la sesion y desvincula el equipo actual antes de cambiar de cuenta.');
               const email = document.getElementById('cloud-email').value.trim();
               const password = document.getElementById('cloud-password').value;
               if (!email || !password) throw Error('Escribe correo y contrasena.');
@@ -397,6 +398,7 @@ jobs:
           
           async function cloudSignUp() {
             try {
+              if (cloudTeam()?.id) throw Error('Cierra la sesion y desvincula el equipo actual antes de cambiar de cuenta.');
               const email = document.getElementById('cloud-email').value.trim();
               const password = document.getElementById('cloud-password').value;
               if (!email || password.length < 6)
