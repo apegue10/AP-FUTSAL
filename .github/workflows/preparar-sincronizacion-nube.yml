@@ -776,7 +776,7 @@ jobs:
           window.addEventListener('online', () => {
             cloudSyncPending();
           });
-          
+
           // Solo se puede activar un equipo si existe una sesion iniciada.
           const savedTeam = cloudTeam();
 
