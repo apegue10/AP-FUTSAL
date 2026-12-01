@@ -598,7 +598,6 @@ jobs:
             if (manual && !confirm(
               'Se compartiran la plantilla y los datos actuales del equipo e historial. ¿Continuar?'
             )) return;
-
             
 
             // Guardar una copia estable del estado en el momento de la subida.
