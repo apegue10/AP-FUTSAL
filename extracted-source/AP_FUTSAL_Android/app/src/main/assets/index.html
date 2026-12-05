@@ -1511,7 +1511,7 @@ function manualMatchCollectStats(){
  for(let i=0;i<window.manualMatchRoster.length;i++){
   const p=window.manualMatchRoster[i];
 
-     const secondsP1=readTime('.manual-stat-p1[data-index="'+i+'"]');
+   const secondsP1=readTime('.manual-stat-p1[data-index="'+i+'"]');
    const secondsP2=readTime('.manual-stat-p2[data-index="'+i+'"]');
    const secondsP3=window.manualMatchDetails.extraTimeOccurred?readTime('.manual-stat-p3[data-index="'+i+'"]'):0;
    const secondsP4=window.manualMatchDetails.extraTimeOccurred?readTime('.manual-stat-p4[data-index="'+i+'"]'):0;
