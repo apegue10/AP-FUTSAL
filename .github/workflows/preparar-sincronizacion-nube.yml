@@ -418,6 +418,7 @@ jobs:
               }
 
               localStorage.setItem(AP_CLOUD_SESSION, JSON.stringify(data));
+              if (linkedTeam?.id) cloudActivateTeam(linkedTeam);
               cloudStatus('cloud-auth-status', 'Sesion iniciada: ' + (data.user?.email || email));
               cloudRefreshStatus();
             } catch (e) {
