@@ -750,10 +750,11 @@ const penaltyCell=savedMatchEditing
    <td>${esc(p.number)} ${esc(p.name)}</td>
    <td>${field('goals',p.goals)}</td>
    <td>${field('assists',p.assists)}</td>
-   <td>${formatTime((p.secondsP1||0)+(p.secondsP2||0)+(m.extraTimeOccurred?extraSeconds:0))}</td>
+   <td>${formatTime((p.secondsP1||0)+(p.secondsP2||0)+(m.extraTimeOccurred?extraP1+extraP2:0))}</td>
    <td>${field('secondsP1',p.secondsP1,true)}</td>
    <td>${field('secondsP2',p.secondsP2,true)}</td>
-   ${m.extraTimeOccurred?'<td>'+field('secondsExtra',extraSeconds,true)+'</td>':''}
+   ${m.extraTimeOccurred?'<td>'+field('secondsP3',extraP1,true)+'</td>':''}
+   ${m.extraTimeOccurred?'<td>'+field('secondsP4',extraP2,true)+'</td>':''}
 ${m.penaltiesOccurred?'<td>'+penaltyCell+'</td>':''}
    <td>${field('yellows',p.yellows)}</td>
    <td>${field('doubleYellows',p.doubleYellows)}</td>
