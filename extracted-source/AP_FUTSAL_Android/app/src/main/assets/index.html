@@ -1241,7 +1241,13 @@ editedMatch.foulsNos=savedMatchEditDraft.foulsNos;
 editedMatch.foulsRiv=savedMatchEditDraft.foulsRiv;
 editedMatch.extraTimeOccurred=!!savedMatchEditDraft.extraTimeOccurred;
 editedMatch.penaltiesOccurred=!!savedMatchEditDraft.penaltiesOccurred;
-editedMatch.roster=JSON.parse(JSON.stringify(savedMatchEditDraft.roster||[]));
+editedMatch.roster=Array.isArray(savedMatchEditDraft.roster)
+  ?JSON.parse(JSON.stringify(savedMatchEditDraft.roster))
+  :editedPlayers.map(p=>({
+    playerId:p.playerId,
+    number:p.number,
+    name:p.name
+   }));
 editedMatch.players=editedPlayers;
 
  save();
