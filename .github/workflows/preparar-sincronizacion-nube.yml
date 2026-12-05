@@ -140,7 +140,7 @@ jobs:
               'reds'
             ];
 
-                        for (const old of last.players) {
+            for (const old of last.players) {
               const current = S.players.find(
                 p => String(p.id) === String(old.playerId)
               );
