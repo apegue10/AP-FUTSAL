@@ -762,7 +762,7 @@ ${m.penaltiesOccurred?'<td>'+penaltyCell+'</td>':''}
    <td>${field('goalsFor',p.goalsFor)}</td>
    <td>${field('goalsAgainst',p.goalsAgainst)}</td>
   </tr>`;
- }).join('')||'<tr><td colspan="'+(11+(m.extraTimeOccurred?1:0)+(m.penaltiesOccurred?1:0))+'">No hay estadísticas individuales.</td></tr>';
+ }).join('')||'<tr><td colspan="'+(11+(m.extraTimeOccurred?2:0)+(m.penaltiesOccurred?1:0))+'">No hay estadísticas individuales.</td></tr>';
   }
   function viewSavedMatch(id){
  const m=S.matchHistory.find(x=>String(x.id)===String(id));
