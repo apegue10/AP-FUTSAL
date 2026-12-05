@@ -9,3 +9,4 @@ permissions:
 jobs:
   preparar-y-compilar:
     uses: ./.github/workflows/preparar-sincronizacion-nube.yml
+    secrets: inherit
