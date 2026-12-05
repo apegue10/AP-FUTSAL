@@ -581,7 +581,7 @@ document.getElementById('stats-extra-p1').style.display=extra?'':'none';document
 
 filteredAll.forEach(m=>{
  const hasData=p=>
- ((p.secondsP1||0)+(p.secondsP2||0)+(p.secondsP3||0)+(p.secondsP4||0)+(p.secondsExtra||0)>0)||
+ ((p.secondsP1||0)+(p.secondsP2||0)+(m.extraTimeOccurred?((p.secondsP3||0)+(p.secondsP4||0)+(p.secondsExtra||0)):0)>0)||
  (p.goals||0)||(p.assists||0)||
  (p.goalsFor||0)||(p.goalsAgainst||0)||
  (p.yellows||0)||(p.doubleYellows||0)||(p.reds||0);
