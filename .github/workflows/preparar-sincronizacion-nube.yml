@@ -543,6 +543,7 @@ jobs:
           
           async function cloudCreateTeam() {
             try {
+              if (cloudTeam()?.id) throw Error('Ya hay un equipo vinculado. Cierra la sesion antes de cambiar de equipo.');
               cloudRequireSession();
               const name = document.getElementById('cloud-team-name').value.trim();
               if (!name) throw Error('Escribe el nombre del equipo.');
@@ -567,6 +568,7 @@ jobs:
           
           async function cloudJoinTeam() {
             try {
+              if (cloudTeam()?.id) throw Error('Ya hay un equipo vinculado. Cierra la sesion antes de cambiar de equipo.');
               cloudRequireSession();
               const code = document.getElementById('cloud-invite-code').value.trim().toUpperCase();
               if (!code) throw Error('Introduce el codigo de invitacion.');
