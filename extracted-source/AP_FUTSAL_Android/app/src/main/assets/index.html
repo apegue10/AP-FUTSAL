@@ -2049,7 +2049,26 @@ function saveSettings(){
 }
  
 function changeHalfLength(){if(S.running){alert('Pausa el cronómetro antes de cambiar la duración.');document.getElementById('half-length').value=S.halfLength;return}S.halfLength=Number(document.getElementById('half-length').value);S.remaining=S.halfLength*60;S.startRemaining=S.remaining;save();renderAll()}
-function exportCSV(){const rows=[['Dorsal','Nombre','Tiempo total (MM:SS)','1a parte (MM:SS)','2a parte (MM:SS)','Goles','Asistencias','Goles a favor en pista','Goles en contra en pista','Tarjetas'],...S.players.map(p=>[p.number,p.name,formatTime(p.secondsP1+p.secondsP2),formatTime(p.secondsP1),formatTime(p.secondsP2),p.goals,p.assists,p.goalsFor||0,p.goalsAgainst||0,(p.yellows||0)+' amarillas; dobles '+(p.doubleYellows||0)+'; rojas '+(p.reds||0)])];download('\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'estadisticas-futsal.csv','text/csv;charset=utf-8')}
+function exportCSV(){
+ const rows=[
+  ['Dorsal','Nombre','Tiempo total (MM:SS)','1a parte (MM:SS)','2a parte (MM:SS)','1a prorroga (MM:SS)','2a prorroga (MM:SS)','Goles','Asistencias','Goles a favor en pista','Goles en contra en pista','Tarjetas'],
+  ...S.players.map(p=>[
+   p.number,
+   p.name,
+   formatTime((p.secondsP1||0)+(p.secondsP2||0)+(p.secondsP3||0)+(p.secondsP4||0)),
+   formatTime(p.secondsP1||0),
+   formatTime(p.secondsP2||0),
+   formatTime(p.secondsP3||0),
+   formatTime(p.secondsP4||0),
+   p.goals,
+   p.assists,
+   p.goalsFor||0,
+   p.goalsAgainst||0,
+   (p.yellows||0)+' amarillas; dobles '+(p.doubleYellows||0)+'; rojas '+(p.reds||0)
+  ])
+ ];
+ download('\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n'),'estadisticas-futsal.csv','text/csv;charset=utf-8');
+}
 
 function exportPDF(sectionId='view-estadisticas'){
  syncClock();
