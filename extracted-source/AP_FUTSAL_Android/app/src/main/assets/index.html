@@ -681,11 +681,12 @@ let savedMatchEditing=false;
  const dataPlayers=m.players||[];
  const roster=Array.isArray(m.roster)?m.roster:null;
 
- const hasData=p=>
-  (p.goals||0)||(p.assists||0)||
-  (p.secondsP1||0)||(p.secondsP2||0)||
-  (p.yellows||0)||(p.doubleYellows||0)||
-  (p.reds||0)||(p.goalsFor||0)||(p.goalsAgainst||0);
+  const hasData=p=>
+   (p.goals||0)||(p.assists||0)||
+   (p.secondsP1||0)||(p.secondsP2||0)||
+   (p.secondsP3||0)||(p.secondsP4||0)||(p.secondsExtra||0)||
+   (p.yellows||0)||(p.doubleYellows||0)||
+   (p.reds||0)||(p.goalsFor||0)||(p.goalsAgainst||0);
 
  let players;
 
