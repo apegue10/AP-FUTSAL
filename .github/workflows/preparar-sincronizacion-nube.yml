@@ -834,8 +834,6 @@ jobs:
               console.error('No se pudo activar el almacenamiento del equipo:', e);
             }
           } else if (!cloudSession()?.access_token && savedTeam) {
-            // Limpieza de equipos que quedaron vinculados por versiones anteriores.
-            cloudClearLocalTeam();
             cloudStatus('cloud-auth-status', 'Inicia sesion para acceder a un equipo.');
           }
 
