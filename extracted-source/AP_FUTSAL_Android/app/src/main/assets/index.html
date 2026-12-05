@@ -720,7 +720,8 @@ let savedMatchEditing=false;
   }
   function renderSavedMatchPlayerRows(m){
  return getSavedMatchPlayers(m).map(p=>{
-   const extraSeconds=p.secondsExtra!==undefined?(p.secondsExtra||0):(p.secondsP3||0)+(p.secondsP4||0);
+   const extraP1=p.secondsP3!==undefined?(p.secondsP3||0):(p.secondsExtra||0);
+   const extraP2=p.secondsP4||0;
    const penaltyAttempts=(m.events||[]).filter(e=>e.type==='Penalti'&&String(e.playerId)===String(p.playerId)).map(e=>e.result);
    const attempts=p.penaltyAttempts&&p.penaltyAttempts.length?p.penaltyAttempts:penaltyAttempts;
 
