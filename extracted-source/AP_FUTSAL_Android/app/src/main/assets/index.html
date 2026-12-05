@@ -1355,6 +1355,10 @@ function manualMatchNextToDetails(){
   alert('Selecciona al menos un jugador convocado.');
   return;
  }
+  if(selected.length>14){
+  alert('La convocatoria admite un máximo de 14 jugadores.');
+  return;
+  }
 
  window.manualMatchRoster=[];
 
