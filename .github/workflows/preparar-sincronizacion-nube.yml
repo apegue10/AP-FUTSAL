@@ -113,27 +113,16 @@ jobs:
             const history = Array.isArray(S.matchHistory)
               ? S.matchHistory
               : [];
-            const last = history[history.length - 1];
 
-            if (!last || !last.extraTimeOccurred || !S.extraTimeOccurred) return;
-            if (!Array.isArray(last.players)) return;
-
-            const archived = new Map(
-              last.players.map(p => [String(p.playerId), p])
-            );
-
-            const sameNumber = (a, b) =>
-              (Number(a) || 0) === (Number(b) || 0);
-
-            let hasDuplicatedExtraTime = false;
-
-            // No limpiar si el partido actual ya tiene actividad normal.
             const hasCurrentMatchActivity =
-              (Number(S.scoreNos) || 0) !== 0 ||
-              (Number(S.scoreRiv) || 0) !== 0 ||
-              (Number(S.foulsNos) || 0) !== 0 ||
-              (Number(S.foulsRiv) || 0) !== 0 ||
+              Number(S.scoreNos || 0) !== 0 ||
+              Number(S.scoreRiv || 0) !== 0 ||
+              Number(S.foulsNos || 0) !== 0 ||
+              Number(S.foulsRiv || 0) !== 0 ||
               (S.events || []).length > 0 ||
+              Number(S.period || 1) !== 1 ||
+              Number(S.remaining) !== Number(S.halfLength || 20) * 60 ||
+              (S.slots || []).some(id => id !== null) ||
               S.players.some(p =>
                 (Number(p.secondsP1) || 0) > 0 ||
                 (Number(p.secondsP2) || 0) > 0 ||
@@ -148,23 +137,34 @@ jobs:
 
             if (hasCurrentMatchActivity) return;
 
-            for (const p of S.players) {
-              const old = archived.get(String(p.id));
-              const currentP1 = Number(p.secondsP3) || 0;
-              const currentP2 = Number(p.secondsP4) || 0;
+            const playersWithExtraTime = S.players.filter(p =>
+              (Number(p.secondsP3) || 0) > 0 ||
+              (Number(p.secondsP4) || 0) > 0
+            );
 
-              if (currentP1 === 0 && currentP2 === 0) continue;
-              if (!old) return;
+            if (!playersWithExtraTime.length) return;
 
-              if (
-                !sameNumber(currentP1, old.secondsP3) ||
-                !sameNumber(currentP2, old.secondsP4)
-              ) return;
+            const sameNumber = (a, b) =>
+              (Number(a) || 0) === (Number(b) || 0);
 
-              hasDuplicatedExtraTime = true;
-            }
+            const duplicatedMatchExists = history.some(match => {
+              if (!match.extraTimeOccurred || !Array.isArray(match.players)) {
+                return false;
+              }
 
-            if (!hasDuplicatedExtraTime) return;
+              return playersWithExtraTime.every(p => {
+                const old = match.players.find(
+                  archivedPlayer =>
+                    String(archivedPlayer.playerId) === String(p.id)
+                );
+
+                return old &&
+                  sameNumber(p.secondsP3, old.secondsP3) &&
+                  sameNumber(p.secondsP4, old.secondsP4);
+              });
+            });
+
+            if (!duplicatedMatchExists) return;
 
             S.players.forEach(p => {
               p.secondsP3 = 0;
