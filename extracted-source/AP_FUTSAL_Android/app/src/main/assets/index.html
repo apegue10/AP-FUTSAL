@@ -334,7 +334,7 @@ function renderBench(){
 
  document.getElementById('callup-count').textContent=activePlayers.filter(p=>p.called).length+'/14';
 
- list.innerHTML=ps.map(p=>`<div class="player" role="button" tabindex="0" onclick="setOnCourt(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOnCourt(${p.id})}"><div class="number">${esc(p.number)}</div><div class="identity"><div class="name">${esc(p.name)}</div><div class="sub">${formatTime(p.secondsP1+p.secondsP2)} en pista · ${p.goals} goles</div></div></div>`).join('')||'<div class="empty">No hay jugadores disponibles en el banquillo.</div>';
+ list.innerHTML=ps.map(p=>`<div class="player" role="button" tabindex="0" onclick="setOnCourt(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setOnCourt(${p.id})}"><div class="number">${esc(p.number)}</div><div class="identity"><div class="name">${esc(p.name)}</div><div class="sub">${formatTime((p.secondsP1||0)+(p.secondsP2||0)+(S.extraTimeOccurred?((p.secondsP3||0)+(p.secondsP4||0)):0))} en pista · ${p.goals} goles</div></div></div>`).join('')||'<div class="empty">No hay jugadores disponibles en el banquillo.</div>';
 
  renderSelectors();
 }
