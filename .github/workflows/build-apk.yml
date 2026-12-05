@@ -7,37 +7,5 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Descargar proyecto
-        uses: actions/checkout@v4
-        with:
-          ref: feature/offline-match-sync
-
-      - name: Preparar Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Preparar Android SDK
-        uses: android-actions/setup-android@v4
-
-      - name: Instalar Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
-      - name: Compilar APK
-        run: |
-          cd extracted-source/AP_FUTSAL_Android
-          gradle assembleDebug
-
-      - name: Guardar APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: AP-FUTSAL-APK
-          path: extracted-source/AP_FUTSAL_Android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+  preparar-y-compilar:
+    uses: ./.github/workflows/preparar-sincronizacion-nube.yml
