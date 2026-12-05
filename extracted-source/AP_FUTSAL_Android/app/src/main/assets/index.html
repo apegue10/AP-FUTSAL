@@ -1102,7 +1102,11 @@ if(field==='penaltyAttempts'){
   }
  }
 
- player[field]=value;
+   player[field]=value;
+
+  if(field==='secondsP3'){
+   player.secondsExtra=0;
+  }
 }
 function saveSavedMatchEdit(){
  if(!savedMatchEditDraft||savedMatchEditId===null)return;
