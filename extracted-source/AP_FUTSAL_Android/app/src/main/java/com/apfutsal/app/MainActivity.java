@@ -191,6 +191,19 @@ public class MainActivity extends Activity {
     @Override
 protected void onActivityResult(int requestCode, int resultCode, Intent data) {
     super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST) {
+        if (filePathCallback != null) {
+            Uri[] results = null;
+
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                results = new Uri[]{data.getData()};
+            }
+
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
+        return;
+        }
 
     if (requestCode == BACKUP_CREATE_REQUEST) {
         if (resultCode == RESULT_OK && data != null && data.getData() != null) {
