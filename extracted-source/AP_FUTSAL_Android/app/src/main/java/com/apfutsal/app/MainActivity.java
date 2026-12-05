@@ -9,6 +9,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.ValueCallback;
 import android.webkit.JavascriptInterface;
 import android.print.PrintManager;
 import android.print.PrintAttributes;
@@ -31,7 +32,9 @@ public class MainActivity extends Activity {
     private View printOverlay;
     private WebView reportWebView;
     private static final int BACKUP_CREATE_REQUEST = 7101;
-private String pendingBackupJson;
+    private static final int FILE_CHOOSER_REQUEST = 7102;
+    private ValueCallback<Uri[]> filePathCallback;
+    private String pendingBackupJson;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
