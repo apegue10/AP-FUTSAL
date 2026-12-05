@@ -55,7 +55,35 @@ public class MainActivity extends Activity {
         settings.setDisplayZoomControls(false);
         settings.setLoadsImagesAutomatically(true);
         webView.setWebViewClient(new WebViewClient());
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(
+                    WebView view,
+                    ValueCallback<Uri[]> callback,
+                    FileChooserParams params) {
+
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                }
+
+                filePathCallback = callback;
+
+                try {
+                    Intent intent = params.createIntent();
+                    startActivityForResult(intent, FILE_CHOOSER_REQUEST);
+                    return true;
+                } catch (Exception e) {
+                    filePathCallback = null;
+                    callback.onReceiveValue(null);
+                    Toast.makeText(
+                        MainActivity.this,
+                        "No se pudo abrir el selector de archivos",
+                        Toast.LENGTH_LONG
+                    ).show();
+                    return false;
+                }
+            }
+        });
         webView.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
         webView.addJavascriptInterface(new BackupBridge(), "AndroidBackup");
         root.addView(webView, new FrameLayout.LayoutParams(-1, -1));
