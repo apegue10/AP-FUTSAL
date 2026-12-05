@@ -1511,22 +1511,25 @@ function manualMatchCollectStats(){
  for(let i=0;i<window.manualMatchRoster.length;i++){
   const p=window.manualMatchRoster[i];
 
-  const secondsP1=readTime('.manual-stat-p1[data-index="'+i+'"]');
-  const secondsP2=readTime('.manual-stat-p2[data-index="'+i+'"]');
-  const secondsExtra=window.manualMatchDetails.extraTimeOccurred?readTime('.manual-stat-extra[data-index="'+i+'"]'):0;
-  if(secondsP1===null||secondsP2===null||secondsExtra===null){
-    alert('Revisa los minutos de '+p.number+' '+p.name+'. Usa el formato MM:SS, por ejemplo 12:35.');
-   return false;
-  }
+     const secondsP1=readTime('.manual-stat-p1[data-index="'+i+'"]');
+   const secondsP2=readTime('.manual-stat-p2[data-index="'+i+'"]');
+   const secondsP3=window.manualMatchDetails.extraTimeOccurred?readTime('.manual-stat-p3[data-index="'+i+'"]'):0;
+   const secondsP4=window.manualMatchDetails.extraTimeOccurred?readTime('.manual-stat-p4[data-index="'+i+'"]'):0;
 
-    const stat={
-   playerId:p.playerId,
-   number:p.number,
-   name:p.name,
-   secondsP1,
-   secondsP2,
-   secondsExtra
-  };
+   if(secondsP1===null||secondsP2===null||secondsP3===null||secondsP4===null){
+    alert('Revisa los minutos de '+p.number+' '+p.name+'. Usa el formato MM:SS, por ejemplo 12:35.');
+    return false;
+   }
+
+   const stat={
+    playerId:p.playerId,
+    number:p.number,
+    name:p.name,
+    secondsP1,
+    secondsP2,
+    secondsP3,
+    secondsP4
+   };
   stat.penaltyAttempts=[];
 
   if(window.manualMatchDetails.penaltiesOccurred){
