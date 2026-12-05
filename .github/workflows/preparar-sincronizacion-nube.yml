@@ -116,7 +116,6 @@ jobs:
 
             if (!last || !last.extraTimeOccurred || !S.extraTimeOccurred) return;
             if (!Array.isArray(last.players)) return;
-            if (last.players.length !== S.players.length) return;
 
             const archived = new Map(
               last.players.map(p => [String(p.playerId), p])
@@ -141,21 +140,36 @@ jobs:
               'reds'
             ];
 
-            for (const p of S.players) {
-              const old = archived.get(String(p.id));
-              if (!old) return;
-
-              for (const field of fields) {
-                if (!sameNumber(p[field], old[field])) return;
-              }
+            for (const old of last.players) {
+              const current = S.players.find(
+               p => String(p.id) === String(old.playerId)
+              );
 
               if (
-                (Number(p.secondsP3) || 0) > 0 ||
-                (Number(p.secondsP4) || 0) > 0
-              ) {
-                hasExtraTime = true;
-              }
-            }
+                !current &&
+                fields.some(field => (Number(old[field]) || 0) !== 0)
+              ) return;
+          }
+
+          for (const p of S.players) {
+           const old = archived.get(String(p.id));
+
+           if (!old) {
+             if (fields.some(field => (Number(p[field]) || 0) !== 0)) return;
+             continue;
+           }
+
+           for (const field of fields) {
+             if (!sameNumber(p[field], old[field])) return;
+           }
+
+           if (
+             (Number(p.secondsP3) || 0) > 0 ||
+             (Number(p.secondsP4) || 0) > 0
+           ) {
+             hasExtraTime = true;
+           }
+          }
 
             if (!hasExtraTime) return;
 
